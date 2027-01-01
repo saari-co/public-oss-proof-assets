@@ -1,0 +1,55 @@
+{
+  "pr": "https://github.com/freesilicon/mesa/pull/637",
+  "base_sha": "944fe8c25c63e901ecb1ff8a5da8ce5e6b3a4d34",
+  "target_sha": "4638dc3398359d3a4650251dcba2a91596e3db68",
+  "head_sha": "2c4419288445ba662f583e4e2c0bbcc23c2c84b4",
+  "manifest": "docs/freepvr/waves/wave91-vulkan-pixout-gpl-localread-defer.json",
+  "silicon_profile": "DXT-48-1536, FBCDC=0, unlocked clock",
+  "host_tests": "45/45 mesa:imagination pass (MALLOC_PERTURB_=60)",
+  "abba_4x_fwd_rev": {
+    "h2_dyn_local_read_16": {
+      "base_median_ms": 15.0565,
+      "base_p95_ms": 17.2071,
+      "cand_median_ms": 6.9169,
+      "cand_p95_ms": 12.5843,
+      "delta_pct": -54.1,
+      "wins": "8/8",
+      "parity_bytes": 4194304,
+      "differing_bytes": 0
+    },
+    "h3_ind_defer_16": {
+      "base_median_ms": 22.2582,
+      "base_p95_ms": 23.0162,
+      "cand_median_ms": 3.0382,
+      "cand_p95_ms": 3.2412,
+      "delta_pct": -86.4,
+      "wins": "8/8",
+      "parity_bytes": 4194304,
+      "differing_bytes": 0
+    },
+    "h3_prets_defer_16": {
+      "base_median_ms": 2.1877,
+      "base_p95_ms": 2.2201,
+      "cand_median_ms": 1.8812,
+      "cand_p95_ms": 1.9279,
+      "delta_pct": -14.0,
+      "wins": "7/8",
+      "parity_bytes": 4194304,
+      "differing_bytes": 0
+    }
+  },
+  "parity_gates": {
+    "fmt_bin_bytes": 32468864,
+    "fmt_bin_differing": 0,
+    "fmt_cases": "1432 cases 43 formats guard-bytes-changed 0",
+    "fsgap": "6/6 OK diff=0.000 max=0.000",
+    "probe_w84": "306/306 PASS base+cand, 98/98 hashes DIFF=0",
+    "smoke_fbcdc0": "PASS verify_pixels=1 failures=0 rc=0",
+    "gpu_health": "ok=True wedged=False degraded=False lockups=0"
+  },
+  "thermal_state": {
+    "post_battery_c": 33.2,
+    "post_skin_c": 37.24,
+    "status": 0
+  }
+}
