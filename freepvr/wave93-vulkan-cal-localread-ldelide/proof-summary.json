@@ -1,0 +1,111 @@
+{
+  "schema": "freesilicon.freepvr.proof-packet.v1",
+  "repo": "freesilicon/mesa",
+  "pr": 642,
+  "pr_url": "https://github.com/freesilicon/mesa/pull/642",
+  "wave_id": "wave93-vulkan-cal-localread-ldelide",
+  "base_sha": "4b398552175c4fe597213908c91c1b9b4857d8b2",
+  "merged_base_sha": "7a8a40588c114dff68518ff88208be4eb31b571b",
+  "target_sha": "9760d17d19970e246faab6e8bb1700ff99073942",
+  "head_sha": "c5a933fb9e743fa37062cf5cb9abf7fe259a6681",
+  "manifest_path": "docs/freepvr/waves/wave93-vulkan-cal-localread-ldelide.json",
+  "silicon_profile": "DXT-48-1536, FBCDC=0, unlocked clock (idle 396 MHz / max 1094 MHz)",
+  "host_tests": "45/45 pass (0 fail, 0 skip)",
+  "abba": {
+    "iters_per_submit": 64,
+    "rounds": "4 x fwd+rev (8 paired runs)",
+    "warmup": 12,
+    "reps": 25,
+    "tail_metric": "p95 of 8 run medians",
+    "thermal": {
+      "pre_battery_c": 33.7,
+      "pre_skin_c": 37.23,
+      "post_battery_c": 33.7,
+      "post_skin_c": 38.34
+    },
+    "cases": {
+      "h2_ds_lr_16": {
+        "base_med_ms": 11.2851,
+        "base_p95_ms": 11.5631,
+        "cand_med_ms": 4.0638,
+        "cand_p95_ms": 4.2052,
+        "delta_pct": -64.0,
+        "wins": "8/8",
+        "parity_bytes": 1048576,
+        "parity_diff": 0
+      },
+      "h2_ds_none_merge_16": {
+        "base_med_ms": 6.4878,
+        "base_p95_ms": 6.6246,
+        "cand_med_ms": 3.403,
+        "cand_p95_ms": 3.8503,
+        "delta_pct": -47.5,
+        "wins": "8/8",
+        "parity_bytes": 1048576,
+        "parity_diff": 0
+      },
+      "h2_multisp_defer_16": {
+        "base_med_ms": 9.6199,
+        "base_p95_ms": 9.89,
+        "cand_med_ms": 6.4777,
+        "cand_p95_ms": 6.5696,
+        "delta_pct": -32.7,
+        "wins": "8/8",
+        "parity_bytes": 1048576,
+        "parity_diff": 0
+      }
+    }
+  },
+  "gate0_tb_ia_probe": {
+    "mrt_config": "3x VK_FORMAT_R32G32B32A32_SFLOAT (mrt.num_tile_buffers > 0)",
+    "pixels": 65536,
+    "default_st_write_back_cached_ld": {
+      "draws_1": "PASS bad_rt0=0 bad_rt2=0",
+      "draws_4": "PASS bad_rt0=0 bad_rt2=0",
+      "draws_16": "PASS bad_rt0=0 bad_rt2=0"
+    },
+    "no_dma_cache_write_through_uncached_ld": {
+      "draws_1": "PASS bad_rt0=0 bad_rt2=0",
+      "draws_4": "PASS bad_rt0=0 bad_rt2=0",
+      "draws_16": "PASS bad_rt0=0 bad_rt2=0"
+    },
+    "enabled_in_pr": false,
+    "note": "Deferred enabling TB IA in vulkan/ to next wave to keep PR #642 scoped."
+  },
+  "parity_gates": {
+    "fmt_bin": {
+      "bytes": 32468864,
+      "diff": 0,
+      "cases": 1432,
+      "formats": 43,
+      "guard_bytes_changed": 0,
+      "rc": 0
+    },
+    "fsgap": {
+      "pass": "6/6",
+      "diff": 0.0,
+      "max": 0.0
+    },
+    "probe_w84": {
+      "base_rc": 0,
+      "cand_rc": 0,
+      "fails": 0,
+      "hashes_base": 98,
+      "hashes_cand": 98,
+      "hash_diff": 0
+    },
+    "smoke_fbcdc0": {
+      "status": "PASS",
+      "verify_pixels": 1,
+      "failures": 0,
+      "rc": 0
+    },
+    "gpu_health": {
+      "ok": true,
+      "wedged": false,
+      "degraded": false,
+      "lockups": 0
+    }
+  },
+  "secondary_fbcdc1_backlog": "deferred (secondary test device leased by another active run)"
+}
