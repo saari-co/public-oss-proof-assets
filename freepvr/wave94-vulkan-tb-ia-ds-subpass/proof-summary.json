@@ -1,0 +1,109 @@
+{
+  "schema": "freesilicon.freepvr.proof-packet.v1",
+  "repo": "freesilicon/mesa",
+  "pr": 643,
+  "pr_url": "https://github.com/freesilicon/mesa/pull/643",
+  "wave_id": "wave94-vulkan-tb-ia-ds-subpass",
+  "base_sha": "aa3d69bb7b57af4198ee61758b440bbf854ab727",
+  "target_sha": "f48d2598e66b9d9c845f8e670baa4f5cb39406ff",
+  "head_sha": "e3e7fbdc91a224fd92faa6e1d6fdb11ff11ca4b1",
+  "manifest_path": "docs/freepvr/waves/wave94-vulkan-tb-ia-ds-subpass.json",
+  "silicon_profile": "DXT-48-1536, FBCDC=0, unlocked clock (idle 396 MHz / max 1094 MHz)",
+  "host_tests": "45/45 pass (0 fail, 0 skip, 0 timeout)",
+  "tb_ia_verify": {
+    "format": "3x R32G32B32A32_SFLOAT, 256x256 (65536 px)",
+    "legacy_draws_1_4_16": "bad_rt0=0 bad_rt2=0 PASS",
+    "dynlr_draws_1_4_16": "bad_rt0=0 bad_rt2=0 PASS"
+  },
+  "abba": {
+    "iters_per_submit": 32,
+    "rounds": "4 x fwd+rev (8 paired runs)",
+    "warmup": 6,
+    "reps": 25,
+    "tail_metric": "p95 of 8 run medians",
+    "thermal": {
+      "pre_battery_c": 33.2,
+      "pre_skin_c": 36.65,
+      "post_battery_c": 33.5,
+      "post_skin_c": 40.48
+    },
+    "cases": {
+      "h1_tb_leg_32": {
+        "base_med_ms": 9.2066,
+        "base_p95_ms": 9.4563,
+        "cand_med_ms": 4.3307,
+        "cand_p95_ms": 4.3434,
+        "delta_pct": -53.0,
+        "wins": "8/8",
+        "parity_bytes": 1048576,
+        "parity_diff": 0
+      },
+      "h1_tb_dyn_32": {
+        "base_med_ms": 10.5299,
+        "base_p95_ms": 10.7671,
+        "cand_med_ms": 6.3838,
+        "cand_p95_ms": 6.5214,
+        "delta_pct": -39.4,
+        "wins": "8/8",
+        "parity_bytes": 1048576,
+        "parity_diff": 0
+      }
+    }
+  },
+  "compute_copy_closure": {
+    "payload": "8 x 16 MB = 128 MB/submit, 4 rounds x fwd+rev = 8 paired runs",
+    "baseline_copy1d_16m_x8_med_ms": 6.931,
+    "baseline_copy1d_16m_x8_min_ms": 6.0542,
+    "all_copy1d_variants_parity": "memcmp=0, FNV d48f6cae4bf1cc2e",
+    "variants": {
+      "64b-cached": {
+        "copy1d_delta_pct": 4.6,
+        "copy1d_wins": "2/8",
+        "b2i_lin_delta_pct": 4.2,
+        "b2i_lin_wins": "3/8"
+      },
+      "128b-ld-bypass": {
+        "copy1d_delta_pct": 0.3,
+        "copy1d_wins": "3/8",
+        "b2i_lin_delta_pct": 2.3,
+        "b2i_lin_wins": "4/8"
+      },
+      "128b-st-noncoh": {
+        "copy1d_delta_pct": 3.8,
+        "copy1d_wins": "2/8",
+        "b2i_lin_delta_pct": 5.6,
+        "b2i_lin_wins": "4/8"
+      },
+      "128b-st-wb": {
+        "copy1d_delta_pct": 13.8,
+        "copy1d_wins": "4/8",
+        "b2i_lin_delta_pct": 1.6,
+        "b2i_lin_wins": "4/8"
+      },
+      "128b-st-wb-ld-bypass": {
+        "copy1d_delta_pct": 15.4,
+        "copy1d_wins": "3/8",
+        "b2i_lin_delta_pct": 4.7,
+        "b2i_lin_wins": "2/8"
+      },
+      "twiddle-load-hoist": {
+        "b2i_tw_delta_pct": 0.2,
+        "b2i_tw_wins": "5/8",
+        "i2b_tw_delta_pct": -3.3,
+        "i2b_tw_wins": "5/8"
+      }
+    },
+    "disposition": "retained existing COPY_1D_128B and TWIDDLE_COPY unchanged"
+  },
+  "gates": {
+    "smoke_fbcdc0": "PASS (verify_pixels=1, failures=0, rc=0)",
+    "fmt_bin": "32468864/32468864 bytes, diff=0, DONE cases 1432 formats 43 guard-bytes-changed 0, rc=0",
+    "fsgap": "6/6 OK, diff=0.000 max=0.000",
+    "probe_w84": "W84_BASE_RC=0 W84_CAND_RC=0 fails=0 HASH_BASE=98 CAND=98 DIFF=0",
+    "gpu_health": "ok=True wedged=False degraded=False (0 lockups)",
+    "validate_manifest": "valid: wave94-vulkan-tb-ia-ds-subpass",
+    "admit_pr": "admitted: wave_manifest_admitted",
+    "provenance_firewall": "OK: 0 provenance firewall findings (442 files scanned)"
+  },
+  "secondary_device_fbcdc1": "deferred (device leased by another active workload)"
+}
